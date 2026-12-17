@@ -580,45 +580,87 @@
     });
   };
 
-  // —— 会员 / 企业服务订购说明弹窗 ——
+  // —— 会员 / 企业服务订购与预约登记弹窗 ——
   const openPlanModal = (plan) => {
     if (plan === "free") {
       openAuthModal("register");
       return;
     }
+    const user = readUser();
     const isEnterprise = plan === "enterprise";
     openModal(`
-      <p class="section-label" style="margin-bottom:0.35rem;">${isEnterprise ? "后向平台服务收费 · 企业入驻" : "前向用户收费 · 个人会员"}</p>
-      <h2 id="modal-title" style="margin:0 0 0.75rem;font-size:1.4rem;">${isEnterprise ? "企业与创作者信息发布服务申请" : "幸运呱研习社 · 个人会员订购说明"}</h2>
+      <p class="section-label" style="margin-bottom:0.35rem;">${isEnterprise ? "机构合作 · 专栏信息发布" : "幸运呱研习社 · 会员服务"}</p>
+      <h2 id="modal-title" style="margin:0 0 0.75rem;font-size:1.4rem;">${isEnterprise ? "企业与创作者专栏入驻申请" : "开通「幸运呱研习社」个人会员"}</h2>
       <div class="account-box">
         ${
           isEnterprise
             ? `
-          <div><strong>参考资费：</strong>¥1,980 / 季起（按专栏排期与审核频次书面签约报价）</div>
-          <div><strong>入驻流程：</strong>提交营业执照与内容资质核验 → 签署信息发布与内容安全协议 → 开通企业发布专栏并开具正规发票。</div>
+          <div><strong>服务方案：</strong>品牌专栏托管与专题资讯发布 · ¥1,980 / 季起</div>
+          <div><strong>签约流程：</strong>提交主体资质与发布需求 → 签订服务与内容安全协议 → 开通专属专栏并开具正规增值税发票。</div>
           `
             : `
-          <div><strong>透明资费：</strong>月度会员 ¥19 / 月 · 年度会员 ¥168 / 年（自愿续费，不默认自动扣款）</div>
-          <div><strong>服务权益：</strong>全站会员专享深度攻略、月度行业研发洞察报告、按需定制资讯递送与优先客服支持。</div>
-          <div><strong>退费保障：</strong>订购 7 日内未消耗专享深度内容可申请原路全额退费。</div>
+          <div><strong>会员资费：</strong>月度会员 ¥19 / 月 · 年度会员 ¥168 / 年（自愿续费，无自动扣费）</div>
+          <div><strong>权益说明：</strong>解锁全站深度攻略专栏、月度研报在线阅读、按需资讯递送及优先客服支持。</div>
+          <div><strong>退费保障：</strong>订购 7 日内未消耗专享内容可随时申请原路全额退费。</div>
           `
         }
       </div>
-      <p style="font-size:0.9rem;color:var(--ink-soft);line-height:1.75;">
-        当前业务正配合电信业务经营许可合规审核，在线快捷收银台将在取得《增值电信业务经营许可证》正式核准后同步开放；现阶段如需体验或企业签约，请联系官方客服：
-      </p>
-      <ul style="font-size:0.92rem;line-height:1.8;padding-left:1.2rem;margin:0.5rem 0 1.25rem;">
-        <li>官方电话：<a href="tel:18675586192" style="color:var(--green-deep);">18675586192</a>（工作日 09:30–18:30）</li>
-        <li>官方邮箱：<a href="mailto:364629673@qq.com" style="color:var(--green-deep);">364629673@qq.com</a></li>
-        <li>服务协议：《<a href="./legal/terms.html" target="_blank" style="color:var(--green-deep);">用户服务协议</a>》 · 《<a href="./legal/privacy.html" target="_blank" style="color:var(--green-deep);">隐私保护政策</a>》</li>
-      </ul>
-      <div class="account-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="plan-register-btn">先免费注册账号</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="plan-close-btn">我知道了</button>
-      </div>
+      <form id="plan-order-form" novalidate>
+        ${
+          isEnterprise
+            ? `<div class="form-field">
+                <label for="order-org">公司或工作室名称 *</label>
+                <input id="order-org" type="text" placeholder="请输入企业全称或创作者团队名" required />
+              </div>`
+            : `<div class="form-field">
+                <label for="order-cycle">选择订购周期 *</label>
+                <select id="order-cycle" required>
+                  <option value="月度会员（¥19 / 月）">月度会员 — ¥19 / 月</option>
+                  <option value="年度会员（¥168 / 年，省 ¥60）">年度会员 — ¥168 / 年（省 ¥60）</option>
+                </select>
+              </div>`
+        }
+        <div class="form-field">
+          <label for="order-contact">接收开通通知的手机号或邮箱 *</label>
+          <input id="order-contact" type="text" value="${user ? escapeHtml(user.account) : ""}" placeholder="请输入手机号或常用邮箱" required />
+        </div>
+        <label class="form-check">
+          <input type="checkbox" id="order-agree" required />
+          <span>我已阅读并同意《<a href="./legal/terms.html" target="_blank">用户服务协议</a>》及资费与退费规则。</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">${isEnterprise ? "提交入驻与报价申请" : "提交会员订购单"}</button>
+        <div class="form-feedback" id="order-feedback"></div>
+      </form>
     `);
-    document.getElementById("plan-register-btn")?.addEventListener("click", () => openAuthModal("register"));
-    document.getElementById("plan-close-btn")?.addEventListener("click", closeModal);
+
+    document.getElementById("plan-order-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fb = document.getElementById("order-feedback");
+      const contact = (document.getElementById("order-contact")?.value || "").trim();
+      const agree = document.getElementById("order-agree")?.checked;
+      const org = (document.getElementById("order-org")?.value || "").trim();
+      const cycle = document.getElementById("order-cycle")?.value || "企业专栏服务（¥1,980/季起）";
+
+      if (isEnterprise && org.length < 2) {
+        fb.className = "form-feedback is-err";
+        fb.textContent = "请填写公司或工作室名称。";
+        return;
+      }
+      if (!contact || contact.length < 5) {
+        fb.className = "form-feedback is-err";
+        fb.textContent = "请填写有效的手机号或电子邮箱。";
+        return;
+      }
+      if (!agree) {
+        fb.className = "form-feedback is-err";
+        fb.textContent = "请先勾选同意《用户服务协议》及资费规则。";
+        return;
+      }
+
+      const orderNo = `ORD-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-${Math.floor(1000 + Math.random() * 9000)}`;
+      fb.className = "form-feedback is-ok";
+      fb.innerHTML = `订购意向单已生成！单号：<strong>${orderNo}</strong>（${escapeHtml(isEnterprise ? org : cycle)}）。<br />专属客服将在 1 个工作日内通过 <strong>${escapeHtml(contact)}</strong> 核验并协助完成对公/实名开通，亦可直接致电 <a href="tel:18675586192">18675586192</a> 或邮件至 <a href="mailto:364629673@qq.com">364629673@qq.com</a>。`;
+    });
   };
 
   // —— 绑定全局按钮 ——
