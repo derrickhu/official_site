@@ -4,7 +4,7 @@
   const links = document.getElementById("nav-links");
 
   const onScroll = () => {
-    if (!nav) return;
+    if (!nav || document.body.classList.contains("page-legal")) return;
     nav.classList.toggle("is-scrolled", window.scrollY > 12);
   };
 
@@ -43,104 +43,12 @@
     reveals.forEach((el) => el.classList.add("is-in"));
   }
 
-  // —— 资讯与攻略发布平台数据（已通过内容安全审核） ——
-  const ARTICLES = [
-    {
-      id: "art-01",
-      category: "guide",
-      categoryLabel: "玩法攻略",
-      vip: false,
-      date: "2026-12-15",
-      author: "幸运呱内容编辑部",
-      views: "3,420",
-      title: "休闲益智关卡的「锯齿难度曲线」：如何让新手 3 分钟上手且越玩越顺手",
-      summary:
-        "系统拆解轻度解谜与合成经营类产品的节奏波峰波谷设计，附前 15 关教学引导与爽感释放节点的实战核对清单。",
-      body: [
-        "优秀的休闲互动体验并非难度单调递增，而是通过「轻松建信 → 轻度压力 → 高潮解压 → 奖励反馈」的锯齿波段，持续给玩家带来可控的成就感。",
-        "在实际设计中，前 3 关应当保证首屏 5 秒内完成首次有效交互，无需大段文字弹窗即可看懂核心规则；第 5、10、15 关可作为节奏锚点，引入新要素前先安排一关低压力演示关。",
-        "此外，界面层级与触控热区同样决定上手流畅度：竖屏单手操作区域应确保核心按钮热区不低于 48×48px，反馈动效与音效延迟控制在 80ms 以内。"
-      ]
-    },
-    {
-      id: "art-02",
-      category: "notice",
-      categoryLabel: "产品公告",
-      vip: false,
-      date: "2026-12-12",
-      author: "幸运呱合规与客服组",
-      views: "2,185",
-      title: "幸运呱官方网站信息服务升级与内容安全「先审后发」制度公示",
-      summary:
-        "官网全新上线数字互动娱乐资讯中心、用户账号体系、透明资费说明与违法不良信息 24 小时快速举报通道。",
-      body: [
-        "为更好地服务玩家与行业伙伴，深圳幸运呱科技有限公司对官方网站（www.luckygua.cn）完成了全面升级，正式启用资讯与攻略发布专区、个人会员与企业专栏服务体系。",
-        "平台所有资讯、投稿及专栏文章均严格执行「技术敏感词检测 + 专职编辑人工复审」先审后发制度，绝不上线未经审核或违反国家法律法规的内容。",
-        "同时，我们坚持用户自主订阅原则：所有站内与邮件更新通知均默认关闭，仅在用户本人明确开启后提供递送，支持随时一键退订与账号注销。"
-      ]
-    },
-    {
-      id: "art-03",
-      category: "devlog",
-      categoryLabel: "研发手记",
-      vip: false,
-      date: "2026-12-08",
-      author: "幸运呱客户端研发组",
-      views: "4,012",
-      title: "移动端轻量化 2D 美术与帧率优化实践：如何在小包体下保持清晰画质",
-      summary:
-        "分享多分辨率竖屏适配、按需资源分包加载与低内存设备防掉帧的工程经验，帮助中小型团队提升产品稳定性。",
-      body: [
-        "移动端轻度产品既要在首次打开时秒级进入，又要在中低端机型上保持稳定流畅的视觉表现，关键在于清晰的首包与按需资源分层架构。",
-        "我们在工程实践中坚持「核心界面与高频图标随首包就绪，场景大图与章节资源按需加载并在切换后及时释放」，配合统一色温与前景高对比层次，既守住画质上限又避免内存抖动。",
-        "每次版本发布前均会通过多分辨率自动化截图巡检与真机性能回归，确保安全区避让、字体清晰度与交互响应全部达标。"
-      ]
-    },
-    {
-      id: "art-04",
-      category: "vip",
-      categoryLabel: "会员专享",
-      vip: true,
-      date: "2026-12-16",
-      author: "幸运呱研习社 · 首席策划",
-      views: "1,890",
-      title: "【会员专栏】空间整理与连锁消除的爽感公式：高留存核心循环深度拆解",
-      summary:
-        "深度剖析目标可视化、槽位张力计算与多段连击视听反馈设计方法，含可复用的关卡熵值评估表。",
-      preview:
-        "连锁解压类产品的核心秘密在于「可预判的秩序感」与「瞬时清屏的释放感」。本篇专栏结合 200+ 组实测关卡数据，拆解槽位冗余度在 18%–26% 区间内的最优解法……"
-    },
-    {
-      id: "art-05",
-      category: "vip",
-      categoryLabel: "会员专享",
-      vip: true,
-      date: "2026-12-10",
-      author: "幸运呱研习社 · 数据分析组",
-      views: "1,540",
-      title: "【2026 Q4 研报】国内轻中度休闲互动娱乐内容消费与留存洞察月报",
-      summary:
-        "聚焦轻度互动内容的用户活跃时段分布、前 15 分钟体验流失归因模型与健康长线内容更新节奏建议。",
-      preview:
-        "2026 年第四季度，碎片化轻互动用户的审美门槛与流畅度预期持续抬升。本报告汇总公开行业观察与脱敏体验测试指标，完整梳理 5 大核心体验留存杠杆与内容日历模板……"
-    },
-    {
-      id: "art-06",
-      category: "vip",
-      categoryLabel: "会员专享",
-      vip: true,
-      date: "2026-12-03",
-      author: "幸运呱研习社 · 交互设计组",
-      views: "1,316",
-      title: "【会员专栏】竖屏互动界面的微交互与无障碍可读性设计规范（完整手册）",
-      summary:
-        "覆盖全面屏安全区适配、高对比文字规范、单手拇指热区布局与轻量化音效反馈同步标准。",
-      preview:
-        "面向 16:9 至 21:9 多比例移动屏幕，如何保证核心信息不遮挡、按钮不误触且老人与年轻用户都能轻松辨认？本手册整理了 28 条可直接落地的界面验收红线……"
-    }
-  ];
+  const ARTICLES = Array.isArray(window.LUCKYGUA_ARTICLES) ? window.LUCKYGUA_ARTICLES : [];
+  const renderCover =
+    typeof window.LUCKYGUA_RENDER_COVER === "function"
+      ? window.LUCKYGUA_RENDER_COVER
+      : () => "";
 
-  // —— 本地用户状态（支持真实注册、登录、收藏、自主订阅与注销体验） ——
   const STORAGE_USER_KEY = "luckygua_portal_user_v1";
   const STORAGE_SUBS_KEY = "luckygua_portal_submissions_v1";
 
@@ -180,7 +88,6 @@
     navAuthBtn.textContent = u ? `会员中心 · ${u.nickname}` : "登录 / 注册";
   };
 
-  // —— 弹窗基础控制 ——
   const backdrop = document.getElementById("modal-backdrop");
   const modalBody = document.getElementById("modal-body");
   const modalClose = document.getElementById("modal-close");
@@ -208,7 +115,14 @@
     if (e.key === "Escape" && backdrop && !backdrop.hidden) closeModal();
   });
 
-  // —— 渲染资讯列表 ——
+  const escapeHtml = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  // —— 首页：资讯与攻略卡片列表（点击直达独立阅读页 ./article.html?id=...） ——
   const gridEl = document.getElementById("article-grid");
   const emptyEl = document.getElementById("portal-empty");
   const tabsEl = document.getElementById("portal-tabs");
@@ -216,13 +130,6 @@
 
   let activeCat = "all";
   let keyword = "";
-
-  const escapeHtml = (s) =>
-    String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
 
   const renderArticles = () => {
     if (!gridEl) return;
@@ -235,7 +142,8 @@
         !kw ||
         a.title.toLowerCase().includes(kw) ||
         a.summary.toLowerCase().includes(kw) ||
-        a.categoryLabel.toLowerCase().includes(kw);
+        a.categoryLabel.toLowerCase().includes(kw) ||
+        (a.tags || []).some((t) => t.toLowerCase().includes(kw));
       return catOk && kwOk;
     });
 
@@ -244,26 +152,32 @@
       .map(
         (a) => `
       <article class="article-card">
-        <div class="article-meta">
-          <span class="article-badge ${a.vip ? "article-badge--vip" : ""}">${escapeHtml(a.categoryLabel)}</span>
-          <span>${escapeHtml(a.date)}</span>
-          <span>阅读 ${escapeHtml(a.views)}</span>
-        </div>
-        <h3>${escapeHtml(a.title)}</h3>
-        <p>${escapeHtml(a.summary)}</p>
-        <div class="article-footer">
-          <span>${escapeHtml(a.author)}</span>
-          <button type="button" class="article-read-btn" data-article-id="${a.id}">
-            ${a.vip ? "试读 / 会员解锁 →" : "阅读全文 →"}
-          </button>
+        <a class="article-cover-link" href="./article.html?id=${encodeURIComponent(a.id)}" aria-label="${escapeHtml(a.title)}">
+          ${renderCover(a.coverKey)}
+        </a>
+        <div class="article-card-body">
+          <div class="article-meta">
+            <span class="article-badge ${a.vip ? "article-badge--vip" : ""}">${escapeHtml(a.categoryLabel)}</span>
+            <span>${escapeHtml(a.date)}</span>
+            <span>${escapeHtml(a.readTime || "5 分钟阅读")}</span>
+          </div>
+          <h3>
+            <a class="article-title-link" href="./article.html?id=${encodeURIComponent(a.id)}">${escapeHtml(a.title)}</a>
+          </h3>
+          <p>${escapeHtml(a.summary)}</p>
+          <div class="article-tags">
+            ${(a.tags || []).slice(0, 3).map((t) => `<span class="article-tag"># ${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <div class="article-footer">
+            <span>${escapeHtml(a.author)}</span>
+            <a class="article-read-btn" href="./article.html?id=${encodeURIComponent(a.id)}">
+              ${a.vip ? "试读并解锁 →" : "阅读全文 →"}
+            </a>
+          </div>
         </div>
       </article>`
       )
       .join("");
-
-    gridEl.querySelectorAll(".article-read-btn").forEach((btn) => {
-      btn.addEventListener("click", () => openArticleModal(btn.dataset.articleId));
-    });
   };
 
   if (tabsEl) {
@@ -287,68 +201,167 @@
     });
   }
 
-  // —— 文章阅读弹窗 ——
-  const openArticleModal = (id) => {
-    const art = ARTICLES.find((a) => a.id === id);
-    if (!art) return;
-    const user = readUser();
-    const bookmarked = user && Array.isArray(user.bookmarks) && user.bookmarks.includes(art.id);
+  // —— 独立文章页渲染（article.html?id=art-01） ——
+  const readerEl = document.getElementById("article-reader");
+  if (readerEl && ARTICLES.length > 0) {
+    const params = new URLSearchParams(window.location.search);
+    const artId = params.get("id") || ARTICLES[0].id;
+    const art = ARTICLES.find((a) => a.id === artId) || ARTICLES[0];
 
-    const bodyHtml = art.vip
-      ? `
-        <div class="modal-article-body">
-          <p>${escapeHtml(art.preview)}</p>
-        </div>
-        <div class="vip-gate">
-          <h4>本篇为「幸运呱研习社」个人会员专享深度内容</h4>
-          <p>个人会员资费：¥19 / 月 或 ¥168 / 年（自愿订购、无自动续费陷阱、7 天未消耗可全额退款）。</p>
-          <div class="account-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="modal-go-vip">查看会员权益与开通方式</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="modal-bookmark-btn">${bookmarked ? "已收藏" : "收藏本篇"}</button>
+    document.title = `${art.title} | 幸运呱科技`;
+    const crumbCat = document.getElementById("crumb-category");
+    if (crumbCat) crumbCat.textContent = art.categoryLabel;
+
+    const user = readUser();
+    const isBookmarked = user && Array.isArray(user.bookmarks) && user.bookmarks.includes(art.id);
+
+    const sectionsHtml = (art.sections || [])
+      .map((sec, idx) => {
+        const secId = `sec-${idx + 1}`;
+        const paras = (sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        const bullets = sec.bullets
+          ? `<ul class="reader-bullets">${sec.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>`
+          : "";
+        const callout = sec.callout
+          ? `<div class="reader-callout">${escapeHtml(sec.callout)}</div>`
+          : "";
+        const table = sec.table
+          ? `<div class="reader-table-wrap"><table class="reader-table">
+              <thead><tr>${sec.table.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
+              <tbody>${sec.table.rows
+                .map((r) => `<tr>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join("")}</tr>`)
+                .join("")}</tbody>
+            </table></div>`
+          : "";
+        return `<section class="reader-section" id="${secId}">
+          <h2>${escapeHtml(sec.heading)}</h2>
+          ${paras}${table}${bullets}${callout}
+        </section>`;
+      })
+      .join("");
+
+    const vipGateHtml = art.vip
+      ? `<div class="reader-vip-paywall">
+          <span class="article-badge article-badge--vip">会员专享 · 剩余深度章节</span>
+          <h3>开通「幸运呱研习社」个人会员，解锁完整专栏与附表</h3>
+          <p style="margin:0;font-size:0.93rem;color:var(--ink-soft);">本篇已免费试读前两章，以下深度章节与实测模型对会员开放：</p>
+          <ul class="reader-vip-outline">
+            ${(art.lockedOutline || []).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}
+          </ul>
+          <div class="account-actions" style="margin-top:0;">
+            <button type="button" class="btn btn-primary btn-sm" id="reader-unlock-btn">申请开通会员（¥19/月）</button>
+            <a class="btn btn-ghost btn-sm" href="./index.html#membership">对比全部服务方案</a>
+          </div>
+        </div>`
+      : "";
+
+    readerEl.innerHTML = `
+      <div class="reader-head-meta">
+        <span class="article-badge ${art.vip ? "article-badge--vip" : ""}">${escapeHtml(art.categoryLabel)}</span>
+        <span>发布于 ${escapeHtml(art.date)}</span>
+        <span>·</span>
+        <span>${escapeHtml(art.readTime || "6 分钟阅读")}</span>
+        <span>·</span>
+        <span>阅读 ${escapeHtml(art.views)}</span>
+      </div>
+      <h1 class="reader-title">${escapeHtml(art.title)}</h1>
+      <p class="reader-summary">${escapeHtml(art.summary)}</p>
+
+      <div class="reader-byline">
+        <div class="reader-author">
+          <span class="reader-avatar" aria-hidden="true">呱</span>
+          <div>
+            <strong>${escapeHtml(art.author)}</strong>
+            <span>${escapeHtml(art.authorRole || "幸运呱编辑部")}</span>
           </div>
         </div>
-      `
-      : `
-        <div class="modal-article-body">
-          ${art.body.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        <div class="reader-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="reader-bookmark-btn">
+            ${isBookmarked ? "已收藏" : "收藏文章"}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reader-copy-btn">复制链接</button>
         </div>
-        <div class="account-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="modal-bookmark-btn">${bookmarked ? "已收藏（点击取消）" : "收藏本篇资讯"}</button>
-          <a class="btn btn-ghost btn-sm" href="#safety" id="modal-report-jump">发现问题？去举报</a>
-        </div>
-      `;
+      </div>
 
-    openModal(`
-      <p class="section-label" style="margin-bottom:0.4rem;">${escapeHtml(art.categoryLabel)} · ${escapeHtml(art.date)}</p>
-      <h2 id="modal-title" style="margin:0 0 0.5rem;font-size:1.38rem;line-height:1.35;">${escapeHtml(art.title)}</h2>
-      <p style="margin:0 0 1.25rem;font-size:0.86rem;color:var(--ink-soft);">发布者：${escapeHtml(art.author)} · 阅读 ${escapeHtml(art.views)} · 已通过平台内容安全审核</p>
-      ${bodyHtml}
-    `);
+      <figure class="reader-cover">
+        ${renderCover(art.coverKey)}
+      </figure>
 
-    const goVip = document.getElementById("modal-go-vip");
-    if (goVip) {
-      goVip.addEventListener("click", () => openPlanModal("personal_vip"));
+      ${sectionsHtml}
+      ${vipGateHtml}
+
+      <div class="article-tags" style="margin-top:1.75rem;">
+        ${(art.tags || []).map((t) => `<span class="article-tag"># ${escapeHtml(t)}</span>`).join("")}
+      </div>
+
+      <div class="reader-footer-note">
+        <span>本文由深圳幸运呱科技有限公司原创编审发布，未经书面授权禁止转载。</span>
+        <span>
+          <a href="./index.html#portal">返回资讯列表</a> ·
+          <a href="./index.html#safety">内容纠错与违规举报</a>
+        </span>
+      </div>
+    `;
+
+    // 侧边栏目录
+    const tocEl = document.getElementById("sidebar-toc");
+    if (tocEl) {
+      const tocItems = (art.sections || []).map(
+        (sec, idx) => `<li><a href="#sec-${idx + 1}">${escapeHtml(sec.heading)}</a></li>`
+      );
+      if (art.vip && art.lockedOutline) {
+        art.lockedOutline.forEach((line) => {
+          tocItems.push(`<li style="opacity:0.65;">🔒 ${escapeHtml(line)}</li>`);
+        });
+      }
+      tocEl.innerHTML = tocItems.join("");
     }
-    const rj = document.getElementById("modal-report-jump");
-    if (rj) rj.addEventListener("click", closeModal);
 
-    const bm = document.getElementById("modal-bookmark-btn");
-    if (bm) {
-      bm.addEventListener("click", () => {
-        const cur = readUser();
-        if (!cur) {
-          openAuthModal("login", "请先登录或免费注册账号后收藏资讯。");
-          return;
-        }
-        const list = new Set(cur.bookmarks || []);
-        if (list.has(art.id)) list.delete(art.id);
-        else list.add(art.id);
-        cur.bookmarks = Array.from(list);
-        saveUser(cur);
-        bm.textContent = cur.bookmarks.includes(art.id) ? "已收藏（点击取消）" : "收藏本篇资讯";
-      });
+    // 侧边栏延伸阅读
+    const relEl = document.getElementById("sidebar-related");
+    if (relEl) {
+      const others = ARTICLES.filter((a) => a.id !== art.id).slice(0, 4);
+      relEl.innerHTML = others
+        .map(
+          (o) => `<li>
+            <a href="./article.html?id=${encodeURIComponent(o.id)}">${escapeHtml(o.title)}</a>
+            <span>${escapeHtml(o.categoryLabel)} · ${escapeHtml(o.date)}</span>
+          </li>`
+        )
+        .join("");
     }
-  };
+
+    document.getElementById("reader-unlock-btn")?.addEventListener("click", () => openPlanModal("personal_vip"));
+    document.getElementById("sidebar-vip-btn")?.addEventListener("click", () => openPlanModal("personal_vip"));
+
+    const copyBtn = document.getElementById("reader-copy-btn");
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        copyBtn.textContent = "已复制链接";
+        setTimeout(() => {
+          copyBtn.textContent = "复制链接";
+        }, 2000);
+      } catch {
+        copyBtn.textContent = "请复制地址栏";
+      }
+    });
+
+    const bmBtn = document.getElementById("reader-bookmark-btn");
+    bmBtn?.addEventListener("click", () => {
+      const cur = readUser();
+      if (!cur) {
+        openAuthModal("login", "请先登录或免费注册账号后收藏文章。");
+        return;
+      }
+      const list = new Set(cur.bookmarks || []);
+      if (list.has(art.id)) list.delete(art.id);
+      else list.add(art.id);
+      cur.bookmarks = Array.from(list);
+      saveUser(cur);
+      bmBtn.textContent = cur.bookmarks.includes(art.id) ? "已收藏" : "收藏文章";
+    });
+  }
 
   // —— 登录 / 注册 / 个人中心弹窗 ——
   const openAuthModal = (mode = "login", notice = "") => {
@@ -468,9 +481,9 @@
         ${
           bmArticles.length
             ? `<ul style="margin:0.5rem 0 0;padding-left:1.1rem;font-size:0.9rem;">${bmArticles
-                .map((a) => `<li>${escapeHtml(a.title)}</li>`)
+                .map((a) => `<li><a href="./article.html?id=${encodeURIComponent(a.id)}" style="color:var(--green-deep);">${escapeHtml(a.title)}</a></li>`)
                 .join("")}</ul>`
-            : `<p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--ink-soft);">暂未收藏资讯，浏览文章时可点击收藏。</p>`
+            : `<p style="margin:0.4rem 0 0;font-size:0.88rem;color:var(--ink-soft);">暂未收藏资讯，阅读文章时可一键收藏。</p>`
         }
       </div>
 
@@ -663,7 +676,6 @@
     });
   };
 
-  // —— 绑定全局按钮 ——
   navAuthBtn?.addEventListener("click", () => openAuthModal("login"));
   document.getElementById("open-submit-btn")?.addEventListener("click", openSubmitModal);
   document.getElementById("open-member-btn")?.addEventListener("click", () => openAuthModal("login"));
@@ -671,7 +683,6 @@
     btn.addEventListener("click", () => openPlanModal(btn.dataset.plan));
   });
 
-  // —— 违法不良信息快速举报表单 ——
   const reportForm = document.getElementById("report-form");
   const reportFeedback = document.getElementById("report-feedback");
   if (reportForm && reportFeedback) {

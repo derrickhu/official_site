@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="深圳幸运呱科技有限公司数字互动娱乐资讯、玩法攻略与研习社专栏文章阅读页。"
+    />
+    <title>资讯详情 | 幸运呱科技</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1F1A'/%3E%3Cellipse cx='32' cy='36' rx='19' ry='17' fill='%232ECC7A'/%3E%3Ccircle cx='22' cy='22' r='8' fill='%232ECC7A'/%3E%3Ccircle cx='42' cy='22' r='8' fill='%232ECC7A'/%3E%3Ccircle cx='22' cy='22' r='3.8' fill='%230E1F1A'/%3E%3Ccircle cx='42' cy='22' r='3.8' fill='%230E1F1A'/%3E%3Cpath d='M24 39c3 5 13 5 16 0' fill='none' stroke='%230E1F1A' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M51 14l1.5 3.4 3.7.6-2.7 2.5.6 3.7L51 22.4l-3.1 1.8.6-3.7-2.7-2.5 3.7-.6z' fill='%23FF6B3D'/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261217c" />
+  </head>
+  <body class="page-legal page-article">
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <header class="site-nav is-scrolled" id="site-nav">
+      <a class="brand" href="./index.html" aria-label="幸运呱科技首页">
+        <svg class="brand-logo" viewBox="0 0 128 128" width="40" height="40" aria-hidden="true">
+          <rect width="128" height="128" rx="28" fill="#0E1F1A" />
+          <ellipse cx="64" cy="72" rx="38" ry="34" fill="#2ECC7A" />
+          <circle cx="44" cy="42" r="16" fill="#2ECC7A" />
+          <circle cx="84" cy="42" r="16" fill="#2ECC7A" />
+          <circle cx="44" cy="42" r="7.5" fill="#0E1F1A" />
+          <circle cx="84" cy="42" r="7.5" fill="#0E1F1A" />
+          <circle cx="46.5" cy="39.5" r="2.2" fill="#E8F5EE" />
+          <circle cx="86.5" cy="39.5" r="2.2" fill="#E8F5EE" />
+          <path d="M48 78c6 10 26 10 32 0" fill="none" stroke="#0E1F1A" stroke-width="4.5" stroke-linecap="round" />
+          <circle cx="58" cy="68" r="2.2" fill="#1FA85E" />
+          <circle cx="70" cy="68" r="2.2" fill="#1FA85E" />
+          <path d="M102 28l3.2 7.2 7.8 1.2-5.6 5.4 1.3 7.8L102 45.8l-6.7 3.8 1.3-7.8-5.6-5.4 7.8-1.2z" fill="#FF6B3D" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">幸运呱科技</span>
+          <span class="brand-en">Lucky Gua</span>
+        </span>
+      </a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="./index.html#portal">资讯与攻略</a></li>
+        <li><a href="./index.html#membership">会员服务</a></li>
+        <li><a href="./index.html#safety">内容安全与举报</a></li>
+        <li><a href="./index.html#contact">联系我们</a></li>
+        <li>
+          <button type="button" class="nav-cta nav-auth-btn" id="nav-auth-btn">
+            登录 / 注册
+          </button>
+        </li>
+      </ul>
+    </header>
+
+    <main id="main" class="article-page-main">
+      <div class="article-shell">
+        <nav class="article-breadcrumb" id="article-breadcrumb" aria-label="当前位置">
+          <a href="./index.html">首页</a>
+          <span>/</span>
+          <a href="./index.html#portal">资讯与攻略</a>
+          <span>/</span>
+          <span id="crumb-category">正文</span>
+        </nav>
+
+        <div class="article-layout">
+          <article class="article-reader" id="article-reader">
+            <!-- 由 main.js 渲染完整正文 -->
+          </article>
+
+          <aside class="article-sidebar" aria-label="文章导航与推荐">
+            <div class="sidebar-card" id="sidebar-toc-card">
+              <h3>本文目录</h3>
+              <ol class="sidebar-toc" id="sidebar-toc"></ol>
+            </div>
+
+            <div class="sidebar-card sidebar-card--cta">
+              <p class="section-label" style="margin-bottom:0.4rem;">幸运呱研习社</p>
+              <h3>解锁深度攻略与季度研报</h3>
+              <p>月度会员 ¥19/月，畅读全站深度专栏与研发方法论，支持 7 天未消费全额退费。</p>
+              <button type="button" class="btn btn-primary btn-sm btn-full" id="sidebar-vip-btn">
+                了解个人会员方案
+              </button>
+            </div>
+
+            <div class="sidebar-card">
+              <h3>延伸阅读</h3>
+              <ul class="sidebar-related" id="sidebar-related"></ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-meta">
+          <div>深圳幸运呱科技有限公司 · 深圳市宝安区西乡街道劳动社区前海科兴科学园7号楼820（518102）</div>
+          <div>
+            客服与举报电话：<a href="tel:18675586192">18675586192</a>
+            · 邮箱：<a href="mailto:364629673@qq.com">364629673@qq.com</a>
+          </div>
+          <div class="footer-legal">
+            <a href="./legal/terms.html">用户服务协议</a>
+            <a href="./legal/privacy.html">隐私保护政策</a>
+            <a href="./legal/safety.html">内容安全与举报规范</a>
+            <a href="./privacy/huahua.html">花花妙屋隐私政策</a>
+          </div>
+          <div class="icp-slot">
+            <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026046751号-6</a>
+            <a class="icp-link gongan-link" href="https://beian.mps.gov.cn/#/query/webSearch?code=44030002015399" target="_blank" rel="noopener noreferrer"><img src="./assets/gongan.png" alt="" width="14" height="14" />粤公网安备44030002015399号</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal-close" id="modal-close" aria-label="关闭弹窗">×</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="./articles-data.js?v=20261217c"></script>
+    <script src="./main.js?v=20261217c"></script>
+  </body>
+</html>
