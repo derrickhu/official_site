@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="深圳幸运呱科技有限公司 — 专注游戏研发、发行与运营的互动娱乐科技公司。"
+      content="深圳幸运呱科技有限公司官方网站 — 数字互动娱乐资讯与攻略发布平台、会员增值信息服务及互动娱乐研发运营。"
     />
     <link rel="canonical" href="https://www.luckygua.cn/" />
     <title>幸运呱科技 | 深圳幸运呱科技有限公司</title>
@@ -20,7 +20,7 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=20260923a" />
+    <link rel="stylesheet" href="./styles.css?v=20261217a" />
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -57,9 +57,17 @@
         <span aria-hidden="true"></span>
       </button>
       <ul class="nav-links" id="nav-links">
+        <li><a href="#portal">资讯与攻略</a></li>
+        <li><a href="#membership">会员服务</a></li>
         <li><a href="#about">关于我们</a></li>
         <li><a href="#services">业务方向</a></li>
-        <li><a href="#contact" class="nav-cta">联系我们</a></li>
+        <li><a href="#safety">内容安全与举报</a></li>
+        <li><a href="#contact">联系我们</a></li>
+        <li>
+          <button type="button" class="nav-cta nav-auth-btn" id="nav-auth-btn">
+            登录 / 注册
+          </button>
+        </li>
       </ul>
     </header>
 
@@ -84,17 +92,132 @@
                 <path d="M48 78c6 10 26 10 32 0" fill="none" stroke="#0E1F1A" stroke-width="4.5" stroke-linecap="round" />
                 <path d="M102 28l3.2 7.2 7.8 1.2-5.6 5.4 1.3 7.8L102 45.8l-6.7 3.8 1.3-7.8-5.6-5.4 7.8-1.2z" fill="#FF6B3D" />
               </svg>
-              <span>Shenzhen Game Studio</span>
+              <span>Lucky Gua Digital Info &amp; Interactive Lab</span>
             </p>
             <h1 class="hero-title">幸运呱科技</h1>
             <p class="hero-tagline">把灵感做成好玩，把好玩做成长久</p>
             <p class="hero-lead">
-              深圳幸运呱科技有限公司专注移动与休闲游戏的研发、发行与长线运营，为玩家创造有记忆点的互动娱乐体验。
+              深圳幸运呱科技有限公司专注数字互动娱乐资讯与攻略发布、会员增值信息服务以及休闲互动产品的研发与长线运营，为玩家与创作者提供专业、合规、有温度的内容与服务体验。
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#services">了解我们的业务</a>
-              <a class="btn btn-ghost" href="#contact">商务合作</a>
+              <a class="btn btn-primary" href="#portal">浏览资讯与攻略</a>
+              <a class="btn btn-ghost" href="#membership">了解会员增值服务</a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 资讯与攻略信息发布平台（B25 信息发布平台与递送服务核心模块） -->
+      <section class="section section-portal" id="portal">
+        <div class="section-inner">
+          <div class="portal-head reveal">
+            <div>
+              <p class="section-label">信息发布平台 · 资讯与攻略中心</p>
+              <h2 class="section-title">原创互动娱乐资讯、玩法攻略与研发月报</h2>
+              <p class="section-desc">
+                精选休闲玩法通关指南、研发技术拆解与版本公告；所有公开与投稿内容严格执行「机器过滤 + 人工复审」先审后发机制，用户可按需订阅并随时退订。
+              </p>
+            </div>
+            <div class="portal-head-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="open-submit-btn">
+                投稿 / 信息发布申请
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="open-member-btn">
+                会员个人中心
+              </button>
+            </div>
+          </div>
+
+          <div class="portal-toolbar reveal" role="region" aria-label="资讯筛选与检索">
+            <div class="portal-tabs" id="portal-tabs" role="tablist">
+              <button type="button" class="portal-tab is-active" data-cat="all" role="tab" aria-selected="true">全部资讯</button>
+              <button type="button" class="portal-tab" data-cat="guide" role="tab" aria-selected="false">玩法攻略</button>
+              <button type="button" class="portal-tab" data-cat="devlog" role="tab" aria-selected="false">研发手记</button>
+              <button type="button" class="portal-tab" data-cat="notice" role="tab" aria-selected="false">产品公告</button>
+              <button type="button" class="portal-tab" data-cat="vip" role="tab" aria-selected="false">会员专享专栏</button>
+            </div>
+            <label class="portal-search">
+              <span class="sr-only">搜索资讯标题或关键词</span>
+              <input
+                type="search"
+                id="portal-search-input"
+                placeholder="搜索攻略、公告或关键词…"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+
+          <div class="article-grid reveal" id="article-grid">
+            <!-- 由 main.js 渲染全部资讯与会员专享文章卡片 -->
+          </div>
+          <p class="portal-empty" id="portal-empty" hidden>暂无匹配的资讯内容，请更换关键词或切换分类查看。</p>
+        </div>
+      </section>
+
+      <!-- 会员与增值信息服务资费（前向用户收费 + 后向平台服务收费 = 混合收费） -->
+      <section class="section section-membership" id="membership">
+        <div class="section-inner">
+          <header class="section-head section-head--center reveal">
+            <p class="section-label">经营性互联网信息服务 · 透明资费公示</p>
+            <h2 class="section-title">个人会员与企业信息发布服务</h2>
+            <p class="section-desc">
+              严格遵循电信资费公示规范，明码标价、自愿订购、无隐藏扣费、绝不强行推送定制；支持 7 天未消费原路全额退费。
+            </p>
+          </header>
+
+          <div class="pricing-grid reveal">
+            <article class="pricing-card">
+              <div class="pricing-tag">基础体验 · 免费注册</div>
+              <h3>普通注册用户</h3>
+              <p class="pricing-price"><strong>¥0</strong><span>/ 永久免费</span></p>
+              <p class="pricing-sub">面向所有关注数字互动娱乐与休闲玩法资讯的个人访客。</p>
+              <ul class="pricing-features">
+                <li>免费阅读全站公开资讯、版本公告与基础玩法攻略</li>
+                <li>账号收藏管理与个人阅读记录同步</li>
+                <li>提交合规投稿申请（经人工审核后发布）</li>
+                <li>使用 7×24h 问题反馈与违法不良信息举报通道</li>
+              </ul>
+              <button type="button" class="btn btn-ghost pricing-btn" data-plan="free">
+                免费注册账号
+              </button>
+            </article>
+
+            <article class="pricing-card pricing-card--featured">
+              <div class="pricing-tag pricing-tag--accent">前向用户收费 · 个人增值</div>
+              <h3>幸运呱研习社 · 个人会员</h3>
+              <p class="pricing-price"><strong>¥19</strong><span>/ 月（年付 ¥168/年）</span></p>
+              <p class="pricing-sub">面向深度玩法爱好者、独立开发者与数字娱乐内容研究者。</p>
+              <ul class="pricing-features">
+                <li>解锁全站「会员专享」深度通关解析与关卡数值拆解专栏</li>
+                <li>每月获取《互动娱乐研发与体验洞察月报》完整版在线阅读</li>
+                <li>按需开启站内 / 邮件定制递送（随时一键关闭，绝不强推）</li>
+                <li>优先人工客服响应与专属内容选题建议通道</li>
+              </ul>
+              <button type="button" class="btn btn-primary pricing-btn" data-plan="personal_vip">
+                申请开通个人会员
+              </button>
+            </article>
+
+            <article class="pricing-card">
+              <div class="pricing-tag">后向平台服务收费 · 机构合作</div>
+              <h3>企业与创作者信息发布服务</h3>
+              <p class="pricing-price"><strong>¥1,980</strong><span>/ 季起（按合作方案签约）</span></p>
+              <p class="pricing-sub">面向合规独立工作室、工具服务商与原创内容机构的品牌资讯托管。</p>
+              <ul class="pricing-features">
+                <li>专属品牌信息专栏与专题资讯定时发布服务</li>
+                <li>全流程「先审后发」合规内容审核与知识产权核验</li>
+                <li>季度内容曝光与阅读转化复盘数据简报</li>
+                <li>签署正规企业服务合同并开具合规增值税发票</li>
+              </ul>
+              <button type="button" class="btn btn-ghost pricing-btn" data-plan="enterprise">
+                企业入驻与发布咨询
+              </button>
+            </article>
+          </div>
+
+          <div class="tariff-note reveal">
+            <strong>资费与服务质量保障说明：</strong>
+            所有付费增值信息服务均须由用户本人实名登录并主动确认《<a href="./legal/terms.html">用户服务协议</a>》与资费明细后方可开通，不默认勾选自动续费。个人会员订购 7 日内未消耗专享内容可随时申请全额退款；服务咨询与退费受理电话：<a href="tel:18675586192">18675586192</a>，邮箱：<a href="mailto:364629673@qq.com">364629673@qq.com</a>。
           </div>
         </div>
       </section>
@@ -104,24 +227,24 @@
           <div class="about-grid">
             <header class="section-head reveal">
               <p class="section-label">关于我们</p>
-              <h2 class="section-title">以好玩为原点的游戏工作室</h2>
+              <h2 class="section-title">以好玩为原点的数字互动娱乐团队</h2>
               <p class="section-desc">
-                我们立足深圳，覆盖玩法设计、客户端研发、发行投放与用户运营，坚持小步验证、持续打磨，让好游戏被更多人发现。
+                深圳幸运呱科技有限公司立足深圳前海，覆盖互动玩法设计、客户端研发、数字娱乐资讯服务与长线用户运营，坚持小步验证、持续打磨，让好内容与好产品被更多人发现。
               </p>
             </header>
 
             <div class="about-points reveal">
               <article class="point">
-                <h3>玩法创新</h3>
-                <p>从核心循环出发，打磨有记忆点、敢分享的游戏体验。</p>
+                <h3>玩法与内容创新</h3>
+                <p>从核心体验出发，持续输出高质量互动产品与原创玩法解析内容。</p>
               </article>
               <article class="point">
-                <h3>品质交付</h3>
-                <p>研发、测试与版本节奏可控，保障稳定上线与快速迭代。</p>
+                <h3>品质与合规交付</h3>
+                <p>研发、测试、内容审核与数据安全全链路可控，严守国家网络安全与电信服务规范。</p>
               </article>
               <article class="point">
-                <h3>长线运营</h3>
-                <p>内容更新、活动与社区协同，延长产品生命周期。</p>
+                <h3>长线用户服务</h3>
+                <p>通过透明的资费公示、持续的攻略更新与快速客服响应，构建可信赖的长期用户关系。</p>
               </article>
             </div>
           </div>
@@ -132,34 +255,123 @@
         <div class="section-inner">
           <header class="section-head section-head--center reveal">
             <p class="section-label">业务方向</p>
-            <h2 class="section-title">游戏开发 · 发行 · 运营</h2>
+            <h2 class="section-title">信息服务 · 产品研发 · 长线运营</h2>
             <p class="section-desc">
-              围绕互动娱乐全链路，提供从 0 到 1 的产品落地，以及从 1 到 N 的增长与维护。
+              围绕数字互动娱乐全链路，构建合规的内容信息发布平台与精品研发交付能力。
             </p>
           </header>
 
           <div class="service-grid">
             <article class="service reveal">
               <span class="service-no">01</span>
-              <h3>游戏研发</h3>
+              <h3>数字娱乐信息服务</h3>
               <p>
-                覆盖休闲、益智、中度策略等品类，提供玩法原型、客户端开发、关卡数值与视听整合，交付可上线的完整产品。
+                依托官网平台提供互动娱乐资讯发布、原创通关攻略专栏、会员深度研报订阅递送及创作者专栏托管服务。
               </p>
             </article>
             <article class="service reveal">
               <span class="service-no">02</span>
-              <h3>游戏发行</h3>
+              <h3>休闲产品研发</h3>
               <p>
-                面向主流应用商店与渠道，负责上架合规、版本管理与投放协同，帮助优质内容触达目标用户。
+                覆盖益智解谜、合成经营、策略塔防等轻中度品类，提供玩法原型、客户端工程、关卡数值与视听体验整合。
               </p>
             </article>
             <article class="service reveal">
               <span class="service-no">03</span>
-              <h3>产品运营</h3>
+              <h3>合规运营与客服保障</h3>
               <p>
-                以数据洞察驱动活动策划、内容更新与用户服务，提升留存、口碑与产品生命力。
+                建立完善的内容审核、日志留存、个人信息保护与用户投诉响应体系，持续提升服务质量与用户口碑。
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 网络与信息安全及违法不良信息举报中心（呼应表单 2.3 & 2.5 承诺书） -->
+      <section class="section section-safety" id="safety">
+        <div class="section-inner">
+          <div class="safety-grid reveal">
+            <div class="safety-info">
+              <p class="section-label">网络与信息安全保障 · 24 小时受理</p>
+              <h2 class="section-title">内容安全审核与违法不良信息举报</h2>
+              <p class="section-desc">
+                幸运呱科技严格执行《互联网信息服务管理办法》与网络安全责任制度，坚持「机器过滤 + 人工复审」先审后发机制，依法留存网络日志不少于 6 个月，欢迎社会公众监督举报。
+              </p>
+
+              <div class="safety-pillars">
+                <div class="safety-pillar">
+                  <strong>先审后发 · 违法零容忍</strong>
+                  <span>全站资讯与投稿均经敏感词检测与编辑人工复核，严禁违法违规、低俗侵权与未经审批内容。</span>
+                </div>
+                <div class="safety-pillar">
+                  <strong>隐私保护 · 拒绝强推</strong>
+                  <span>境内合规云存储与 HTTPS 加密传输，未经用户同意不采集敏感隐私、不强行推送或定制服务。</span>
+                </div>
+                <div class="safety-pillar">
+                  <strong>专人值守 · 24h 处置闭环</strong>
+                  <span>举报电话：<a href="tel:18675586192">18675586192</a> · 举报邮箱：<a href="mailto:364629673@qq.com">364629673@qq.com</a></span>
+                </div>
+              </div>
+
+              <div class="safety-links">
+                <a href="./legal/safety.html">《信息内容安全审核与举报管理规范》→</a>
+                <a href="./legal/terms.html">《用户服务协议》→</a>
+                <a href="./legal/privacy.html">《隐私保护政策》→</a>
+              </div>
+            </div>
+
+            <form class="report-card" id="report-form" novalidate>
+              <h3>违法和不良信息快速举报</h3>
+              <p class="report-sub">收到举报后安全小组将在 2 小时内启动核查、24 小时内完成处置并反馈结果。</p>
+
+              <div class="form-field">
+                <label for="report-type">举报类型 *</label>
+                <select id="report-type" name="type" required>
+                  <option value="">请选择举报类型</option>
+                  <option value="illegal">涉政 / 暴恐 / 色情低俗等违法违规信息</option>
+                  <option value="copyright">著作权 / 商标权等知识产权侵权</option>
+                  <option value="misleading">虚假宣传 / 误导性收费信息</option>
+                  <option value="privacy">个人信息泄露 / 骚扰推送投诉</option>
+                  <option value="other">其他不良信息或服务纠纷</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="report-target">涉及页面 / 标题链接 *</label>
+                <input
+                  id="report-target"
+                  name="target"
+                  type="text"
+                  placeholder="例如：资讯标题或页面地址"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="report-detail">情况说明 *</label>
+                <textarea
+                  id="report-detail"
+                  name="detail"
+                  rows="3"
+                  placeholder="请简要说明违规或侵权事实，便于审核人员快速核查处理…"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="report-contact">您的联系邮箱或手机号（用于接收处置结果反馈）*</label>
+                <input
+                  id="report-contact"
+                  name="contact"
+                  type="text"
+                  placeholder="请输入邮箱或手机号"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">提交举报线索</button>
+              <div class="form-feedback" id="report-feedback" role="status" aria-live="polite"></div>
+            </form>
           </div>
         </div>
       </section>
@@ -171,7 +383,7 @@
               <p class="section-label">联系我们</p>
               <h2 class="section-title">一起把好玩做成事业</h2>
               <p class="section-desc">
-                商务合作、渠道对接或媒体联络，欢迎通过以下方式与我们联系。
+                会员客服、企业专栏入驻、商务合作或合规核验联络，欢迎通过以下官方渠道与我们取得联系（工作日 09:30–18:30）。
               </p>
             </div>
             <ul class="contact-list">
@@ -189,7 +401,7 @@
               </li>
               <li>
                 <span class="label">地址</span>
-                <span class="value">深圳市宝安区西乡街道劳动社区前海科兴科学园7号楼820</span>
+                <span class="value">深圳市宝安区西乡街道劳动社区前海科兴科学园7号楼820（邮编 518102）</span>
               </li>
             </ul>
           </div>
@@ -217,13 +429,17 @@
         </div>
         <div class="footer-meta">
           <div>深圳幸运呱科技有限公司</div>
-          <div>地址：深圳市宝安区西乡街道劳动社区前海科兴科学园7号楼820</div>
+          <div>地址：深圳市宝安区西乡街道劳动社区前海科兴科学园7号楼820（518102）</div>
           <div>
-            电话：<a href="tel:18675586192">18675586192</a>
+            客服与举报电话：<a href="tel:18675586192">18675586192</a>
             · 邮箱：<a href="mailto:364629673@qq.com">364629673@qq.com</a>
           </div>
           <div class="footer-legal">
+            <a href="./legal/terms.html">用户服务协议</a>
+            <a href="./legal/privacy.html">隐私保护政策</a>
+            <a href="./legal/safety.html">内容安全与举报规范</a>
             <a href="./privacy/huahua.html">花花妙屋隐私政策</a>
+            <a href="https://www.12377.cn/" target="_blank" rel="noopener noreferrer">违法和不良信息举报中心（12377）</a>
           </div>
           <div class="icp-slot">
             <a
@@ -243,6 +459,14 @@
       </div>
     </footer>
 
-    <script src="./main.js?v=20260802a"></script>
+    <!-- 通用弹窗容器（账号登录注册 / 个人中心 / 文章阅读 / 投稿审核 / 会员订购说明） -->
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal-close" id="modal-close" aria-label="关闭弹窗">×</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script src="./main.js?v=20261217a"></script>
   </body>
 </html>
